@@ -36,7 +36,13 @@ permissions:
 
 jobs:
   ci:
-    runs-on: ubuntu-latest
+    # The runner image is pinned to a version that still publishes CPython
+    # 3.9-3.13 prebuilts. `ubuntu-latest` moved to 26.04, where setup-python
+    # cannot resolve 3.9 at all — "The version '3.9' with architecture 'x64'
+    # was not found" — so a repo declaring `requires-python = ">=3.9"` had its
+    # floor silently untestable while the 3.10+ jobs passed. Pinning the image
+    # makes the floor the floor again; review when 24.04 retires.
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: ${{ inputs.working-directory }}
